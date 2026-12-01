@@ -1,9 +1,12 @@
-/// @description Procesar datos de Node.js
+/// @description Procesar datos enviados por Micropython
 
 var socket_id = async_load[? "id"];
 var tipo_evento = async_load[? "type"];
 
 if (socket_id == servidor && tipo_evento == network_type_data) {
+	
+	esp32_ip = async_load[? "ip"];
+	
     var buffer = async_load[? "buffer"];
     buffer_seek(buffer, buffer_seek_start, 0);
     
@@ -12,15 +15,17 @@ if (socket_id == servidor && tipo_evento == network_type_data) {
     
     try {
         var datos = json_parse(json_texto);
-        show_debug_message("\x1b[1A\x1b[2K" + string(datos));
-		
+        
         if (variable_struct_exists(datos, "inclinacion")) {
             global.giroX = datos.inclinacion;
         }
         if (variable_struct_exists(datos, "flex1")) {
             global.flex1 = datos.flex1;
         }
+		if(variable_struct_exists(datos,"ir")){
+			global.badPlace = datos.ir;	
+		}
     } catch (error) {
-        show_debug_message("Paquete corrupto ignorado: " + json_texto);
+        show_debug_message("Paquete perdido: " + json_texto);
     }
 }

@@ -1,22 +1,185 @@
-# SistemasProgramables
-Segundo intento de creación de repositorio para el proyecto final de la materia de Sistemas Programables 12:10 - 1:50
+# [Nombre del Proyecto]
 
-# PlayBracelete
+![Estado](https://img.shields.io/badge/estado-en--desarrollo-yellow)
+![Semestre](https://img.shields.io/badge/semestre-ago--dic--2026-blue)
+![Materia](https://img.shields.io/badge/materia-Sistemas%20Programables-orange)
 
-El PlayBracelete abre un abanico amplio de posibilidades al transformar ejercicios terapéuticos repetitivos en dinámicas de juego interactivo (gamificación) y evaluación médica.
+> **Semestre:** ago-dic-2026
+> **Materia:** Sistemas Programables — ISC TecNM León
+> **Integrantes:**
 
-Juegos:
-En "El Recolector de Manzanas" (Flexión e inclinación), el jugador inclina el brazo para mover una canasta y flexiona la muñeca para atrapar las frutas que caen, activando la vibración y el sonido del buzzer al lograr el movimiento correcto. 
-En "Nave Espacial" (Resistencia y postura), el usuario controla la altura de una nave manteniendo el brazo extendido; mover la nave correctamente acumula puntos que activan un escudo protector impulsado por servomotores y mueve un medidor físico de progreso en el escritorio. El Minijuego con Detección de Dolor (IA futura) utiliza la cámara ESP32-CAM para analizar el rostro del paciente; si detecta gestos de dolor o fatiga, el juego se pausa automáticamente para evitar lesiones.
+| Nombre | Matrícula | Rol | GitHub |
+|--------|-----------|-----|--------|
+| Alejandro Javier Rivera Romo | L23051134 | 🔧 Firmware ESP32, Servidor udp y Hardware | @AleRivera-proj |
+| Leon Mateo Cuevas Miranda | L22240264 | 🧠 IA, Playtesting y Firebase |  |
 
-Componentes:
-El Acelerómetro y Giroscopio (MPU6050) mide la inclinación, la orientación y la velocidad de movimiento del brazo en tiempo real. 
-El Sensor Flex es una cinta flexible que detecta los grados de flexión de la muñeca o articulación. 
-El Mini motor vibrador DC ofrece retroalimentación háptica (vibración) para indicarle al paciente cuando realiza el movimiento con la amplitud correcta. 
-El Buzzer pasivo emite tonos de sonido (efectos de recompensa/monedas) al cumplir los objetivos. 
-El Pushbutton (Botón) permite al usuario pausar o iniciar la sesión del minijuego fácilmente. 
-El Microcontrolador (ESP32) procesa la señal de los sensores y la transmite para controlar el juego y registrar los datos de movilidad.
+---
+
+## 📌 Descripción General
+Este proyecto tiene como objetivo ayudar a personas con problemas de articulaciones a realizar actividades que promuevan el movimiento de sus artiulaciones por medio de actividades interactivas y dinámicas.
+
+Esto se logra mediante 
 
 
+Explica en 2–3 oraciones:
+- ¿A quién ayuda este proyecto?
+- ¿Qué problema resuelve?
+- ¿Cómo lo resuelve de forma diferente a lo que ya existe?
 
-(Nota: mi cuenta institucional de Github fue baneada, por lo que tuve que usar una cuenta secundaria en su lugar)
+---
+
+## 🏗️ Arquitectura del Sistema
+
+> 📌 **Inserta aquí tu diagrama de arquitectura como imagen.**
+> No uses texto — coloca una imagen que muestre el flujo completo de tu sistema.
+> Guárdala en `hardware/` y actualiza la ruta abajo.
+
+![Arquitectura del sistema](hardware/arquitectura.png)
+
+### Tópicos UDP
+
+| Tópico | Dirección | Descripción |
+|--------|-----------|-------------|
+| `proyecto/sensor1` | ESP32 → Broker | Lectura sensor 1 |
+| `proyecto/sensor2` | ESP32 → Broker | Lectura sensor 2 |
+| `proyecto/sensor3` | ESP32 → Broker | Lectura sensor 3 |
+| `proyecto/cam/frame` | ESP32-CAM → Broker | Frame de cámara |
+| `proyecto/actuador1/cmd` | Broker → ESP32 | Comando actuador 1 |
+| `proyecto/actuador2/cmd` | Broker → ESP32 | Comando actuador 2 |
+| `proyecto/actuador3/cmd` | Broker → ESP32 | Comando actuador 3 |
+
+---
+
+## 🛠️ Hardware
+
+| # | Componente | Tipo | Cantidad | Costo aprox. MXN |
+|---|-----------|------|----------|-----------------|
+| 1 | ESP32 DevKit | Microcontrolador | 1 | $120 |
+| 2 | ESP32-CAM | Cámara | 1 | $130 |
+| 3 | _Sensor 1_ | Sensor | 1 | |
+| 4 | _Sensor 2_ | Sensor | 1 | |
+| 5 | _Sensor 3_ | Sensor | 1 | |
+| 6 | _Actuador 1_ | Actuador | 1 | |
+| 7 | _Actuador 2_ | Actuador | 1 | |
+| 8 | _Actuador 3_ | Actuador | 1 | |
+| 9 | _Componente estrella_ | No convencional | 1 | |
+| **Total** | | | | **< $800 MXN** |
+
+### Diagrama de conexiones
+
+> Inserta aquí una imagen que muestre cómo están conectados los componentes.
+> Puede ser un diagrama hecho en cualquier herramienta (Fritzing, draw.io, Canva, foto del circuito, etc.).
+> Guarda la imagen en `hardware/` y actualiza la ruta abajo.
+
+![Diagrama de conexiones](hardware/diagrama.png)
+
+---
+
+## 💻 Software y Firmware
+
+### Requisitos del servidor Python
+
+```bash
+pip install -r servidor/requirements.txt
+```
+
+### Cómo ejecutar el sistema completo
+
+**1. Levantar el broker MQTT** (en una terminal aparte):
+```
+mosquitto
+```
+
+**2. Cargar firmware en la ESP32:**
+Abrir Thonny → conectar la ESP32 → cargar los archivos de `firmware/` desde la interfaz gráfica.
+
+**3. Ejecutar el servidor de IA:**
+```
+cd servidor
+python mqtt_bridge.py
+```
+
+### Librerías ESP32 (MicroPython — corren en la placa)
+
+| Librería | Uso |
+|---------|-----|
+| `umqtt.simple` | Cliente MQTT en la ESP32 |
+| `machine` | Control de pines GPIO |
+| `network` | Conexión WiFi |
+| _otras según proyecto_ | |
+
+### Librerías servidor Python (corren en la PC)
+
+| Librería | Versión | Uso |
+|---------|---------|-----|
+| paho-mqtt | ≥ 1.6 | Cliente MQTT en el servidor |
+| opencv-python | ≥ 4.8 | Procesamiento de imagen |
+| firebase-admin | ≥ 6.0 | Escritura en Firestore |
+| _librería IA_ | x.x | _modelo usado_ |
+
+---
+
+## 🧠 Inteligencia Artificial
+
+- **Modelo:** _(OpenCV / MediaPipe / TensorFlow Lite / otro)_
+- **Qué detecta:** _(descripción de la tarea de clasificación o detección)_
+- **Cómo toma decisiones:** _(lógica: si detecta X → publica cmd Y)_
+- **Confianza mínima aceptada:** _%_
+
+---
+
+## 🎥 Demostración
+
+**Video demostrativo (YouTube):** [▶️ Ver video](https://youtube.com/watch?v=XXXXXXXX)
+
+### Fotos del prototipo final
+
+| Vista frontal | Vista interna | Sistema en operación |
+|--------------|---------------|----------------------|
+| ![frontal](media/prototipo-frontal.jpg) | ![interna](media/prototipo-interno.jpg) | ![operacion](media/sistema-operacion.jpg) |
+
+---
+
+## 📋 HAL — Hardware Abstraction Layer
+
+| # | Componente | Pin ESP32 | Tópico MQTT | Unidad | Rango válido |
+|---|-----------|-----------|-------------|--------|-------------|
+| 1 | Sensor 1 | GPIO__ | proyecto/s1 | | |
+| 2 | Sensor 2 | GPIO__ | proyecto/s2 | | |
+| 3 | Sensor 3 | GPIO__ | proyecto/s3 | | |
+| 4 | Actuador 1 | GPIO__ | proyecto/a1/cmd | | |
+| 5 | Actuador 2 | GPIO__ | proyecto/a2/cmd | | |
+| 6 | Actuador 3 | GPIO__ | proyecto/a3/cmd | | |
+
+---
+
+## 🔥 Esquema Firebase
+
+```
+/nombre-proyecto/
+  /lecturas/{timestamp}/
+      sensor1: valor
+      sensor2: valor
+      sensor3: valor
+  /eventos_ia/{timestamp}/
+      deteccion: "clase"
+      accion: "actuador_ON"
+      confianza: 0.92
+  /estado_actual/
+      sensor1: ultimo_valor
+      actuador1: "ON"
+```
+
+---
+
+## ⚠️ Retos técnicos encontrados
+
+_(Llenar al finalizar el proyecto — esta sección alimenta las conclusiones del reporte)_
+
+1.
+2.
+3.
+
+---
+
+*Sistemas Programables · ISC TecNM León · ago-dic-2026*
