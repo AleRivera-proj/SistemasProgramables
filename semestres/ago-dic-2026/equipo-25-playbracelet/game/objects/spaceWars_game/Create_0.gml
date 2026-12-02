@@ -9,7 +9,7 @@ respawn_delay = 4*60;
 respawn_x = instance_exists(obj_pShip) ? obj_pShip.xstart: 300;
 respawn_y = instance_exists(obj_pShip) ? obj_pShip.ystart: 300;
 
-city_hp = 100;
+city_hp = 1;
 city_hp_max = city_hp;
 
 /*
