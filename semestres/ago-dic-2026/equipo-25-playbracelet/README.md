@@ -1,4 +1,4 @@
-# [Nombre del Proyecto]
+# PlayBracelet
 
 ![Estado](https://img.shields.io/badge/estado-en--desarrollo-yellow)
 ![Semestre](https://img.shields.io/badge/semestre-ago--dic--2026-blue)
@@ -16,111 +16,127 @@
 ---
 
 ## 📌 Descripción General
-Este proyecto tiene como objetivo ayudar a personas con problemas de articulaciones a realizar actividades que promuevan el movimiento de sus artiulaciones por medio de actividades interactivas y dinámicas.
 
-Esto se logra mediante 
+**PlayBracelet** es un ecosistema de videojuegos interactivos controlados mediante un brazalete inalámbrico, creado para ayudar a personas con afecciones o movilidad reducida en las articulaciones del brazo a estimular su movimiento activo. El proyecto resuelve la monotonía y la falta de constancia en las rutinas tradicionales de ejercicio articular, las cuales suelen resultar repetitivas y desmotivadoras para el usuario. A diferencia de los métodos convencionales o controles comerciales estándar, transforma el movimiento del brazo en mecánicas de juego dinámicas donde todos los parámetros —rangos de inclinación, niveles de flexión, distancia y retroalimentación visual o sonora— son completamente configurables según las capacidades físicas de cada persona.
 
+### Esto se logra mediante:
 
-Explica en 2–3 oraciones:
-- ¿A quién ayuda este proyecto?
-- ¿Qué problema resuelve?
-- ¿Cómo lo resuelve de forma diferente a lo que ya existe?
+* **¿A quién ayuda?**
+  A personas que presentan dolor, rigidez, procesos de recuperación o limitaciones en las articulaciones del brazo (muñeca, codo y hombro) y necesitan ejercitar su movilidad de forma segura y progresiva.
+* **¿Qué problema resuelve?**
+  El abandono y la baja adherencia a las actividades de movilidad articular causados por el aburrimiento de los ejercicios repetitivos y la falta de estímulos inmediatos que reflejen el progreso del usuario.
+* **¿Qué lo hace diferente?**
+  * **Enfoque 100 % lúdico:** Sustituye las repeticiones mecánicas por videojuegos dinámicos que requieren movimientos reales del brazo para avanzar.
+  * **Personalización total:** Todos los umbrales de sensores (giroscopio, flexión y proximidad), tiempos de respuesta y alertas (LED RGB y sonido) se ajustan al rango de movimiento cómodo y seguro de cada persona, evitando esfuerzos excesivos.
+  * **Retroalimentación multisensorial en tiempo real:** Combina respuesta visual en pantalla con señales luminosas y auditivas directamente en el brazalete para reforzar cada logro durante la partida.
+  * **Seguridad aprueba de situaciones de riesgo:**
+  Incorpora un sensor ultrasónico configurable que mide la cercanía a paredes u obstáculos alrededor del brazo; si el espacio es muy reducido, alerta al jugador mediante el brazalete y en pantalla para que busque un área más amplia y ejercite sus articulaciones sin riesgo de golpes.
 
 ---
 
 ## 🏗️ Arquitectura del Sistema
 
-> 📌 **Inserta aquí tu diagrama de arquitectura como imagen.**
-> No uses texto — coloca una imagen que muestre el flujo completo de tu sistema.
-> Guárdala en `hardware/` y actualiza la ruta abajo.
+![Arquitectura del sistema](hardware/diagrama_arquitectura.png)
 
-![Arquitectura del sistema](hardware/arquitectura.png)
+## Protocolo de Comunicación UDP
 
-### Tópicos UDP
+A diferencia de una arquitectura basada en broker (como MQTT/Mosquitto), **playBracelet** emplea comunicación **UDP directa punto a punto** sobre Wi-Fi local. Esta decisión elimina la latencia de intermediarios y permite transmitir el estado completo del brazalete a **20 FPS (cada 50 ms)** mediante paquetes **JSON** ligeros, mientras escucha de forma no bloqueante las alertas enviadas desde GameMaker.
 
-| Tópico | Dirección | Descripción |
-|--------|-----------|-------------|
-| `proyecto/sensor1` | ESP32 → Broker | Lectura sensor 1 |
-| `proyecto/sensor2` | ESP32 → Broker | Lectura sensor 2 |
-| `proyecto/sensor3` | ESP32 → Broker | Lectura sensor 3 |
-| `proyecto/cam/frame` | ESP32-CAM → Broker | Frame de cámara |
-| `proyecto/actuador1/cmd` | Broker → ESP32 | Comando actuador 1 |
-| `proyecto/actuador2/cmd` | Broker → ESP32 | Comando actuador 2 |
-| `proyecto/actuador3/cmd` | Broker → ESP32 | Comando actuador 3 |
+### Canales y Claves JSON
 
+| Canal / Puerto | Dirección | Clave JSON | Tipo / Rango | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| **Telemetría (`UDP 6510`)** | ESP32 → GameMaker | `inclinacion` | `float` (`-1.0` a `1.0`) | Ángulo normalizado y suavizado del giroscopio MPU-6050 |
+| **Telemetría (`UDP 6510`)** | ESP32 → GameMaker | `flex1` | `float` (`0.0` a `1.0`) | Nivel de flexión normalizado del sensor resistivo (`GPIO 34`) |
+| **Telemetría (`UDP 6510`)** | ESP32 → GameMaker | `lugar_apretado` | `int` (`0` o `1`) | Alerta de seguridad (`1` cuando un obstáculo está por debajo del umbral configurado) |
+| **Telemetría (`UDP 6510`)** | ESP32 → GameMaker | `distancia` | `float` (`2.0` a `100.0`) | Distancia en centímetros medida por el ultrasónico HC-SR04 |
+| **Comandos (`UDP 6511`)** | GameMaker → ESP32 | `led` | `array` `[R, G, B]` (`0–255`) | Cambia el color base del LED RGB del brazalete |
+| **Comandos (`UDP 6511`)** | GameMaker → ESP32 | `sonido` | `string` (`"laser"`, `"alerta"`, etc.) | Dispara un efecto sonoro o melodía predefinida en el buzzer |
+| **Comandos (`UDP 6511`)** | GameMaker → ESP32 | `tono` | `array` `[freq_hz, ms]` | Reproduce una frecuencia personalizada en Hz durante el tiempo indicado |
+
+### Estructura de los Paquetes
+
+**1. Paquete de sensores (ESP32 → GameMaker, Puerto `6510`):**
+```json
+{
+  "inclinacion": -0.342,
+  "flex1": 0.68,
+  "lugar_apretado": 0,
+  "distancia": 54.2
+}
+```
+
+**2. Paquete de retroalimentación (GameMaker → ESP32, Puerto `6511`):**
+```json
+{
+  "led": [0, 255, 120],
+  "sonido": "laser"
+}
+```
 ---
 
 ## 🛠️ Hardware
 
 | # | Componente | Tipo | Cantidad | Costo aprox. MXN |
 |---|-----------|------|----------|-----------------|
-| 1 | ESP32 DevKit | Microcontrolador | 1 | $120 |
-| 2 | ESP32-CAM | Cámara | 1 | $130 |
-| 3 | _Sensor 1_ | Sensor | 1 | |
-| 4 | _Sensor 2_ | Sensor | 1 | |
-| 5 | _Sensor 3_ | Sensor | 1 | |
-| 6 | _Actuador 1_ | Actuador | 1 | |
-| 7 | _Actuador 2_ | Actuador | 1 | |
-| 8 | _Actuador 3_ | Actuador | 1 | |
-| 9 | _Componente estrella_ | No convencional | 1 | |
-| **Total** | | | | **< $800 MXN** |
-
+| 1 | **ESP32 DevKit (30 pines)** | Microcontrolador | 1 | $120 |
+| 2 | **MPU-6050 (GY-521)** — Giroscopio y acelerómetro | Sensor | 1 | $65 |
+| 3 | **HC-SR04** — Sensor ultrasónico de proximidad | Sensor | 1 | $40 |
+| 4 | **LED RGB (cátodo común)** | Actuador | 1 | $10 |
+| 5 | **Buzzer pasivo (módulo de 3 pines)** | Actuador | 1 | $20 |
+| 6 | **Sensor de flexión resistivo (Flex Sensor 2.2")** | Sensor / Componente estrella (No convencional) | 1 | $250 |
+| 7 | **Alimentación y pasivos** (batería/power bank, interruptor `S1`, resistencias de `220 Ω`, `1 kΩ`, `2 kΩ` y `10 kΩ`) | Complementos | 1 kit | $110 |
+| **Total** | | | | **~$615 MXN (< $800 MXN)** |
+---
 ### Diagrama de conexiones
-
-> Inserta aquí una imagen que muestre cómo están conectados los componentes.
-> Puede ser un diagrama hecho en cualquier herramienta (Fritzing, draw.io, Canva, foto del circuito, etc.).
-> Guarda la imagen en `hardware/` y actualiza la ruta abajo.
-
-![Diagrama de conexiones](hardware/diagrama.png)
+---
+![Diagrama de conexiones](hardware/playBracelet_esquemático.png)
 
 ---
 
 ## 💻 Software y Firmware
 
-### Requisitos del servidor Python
+### Requisitos previos
 
-```bash
-pip install -r servidor/requirements.txt
-```
+Este proyecto **no requiere un servidor Python en la PC, broker MQTT ni archivo `requirements.txt`**. Todo el procesamiento embebido utiliza módulos nativos incluidos en el firmware de **MicroPython**, mientras que la lógica del juego, la recepción UDP y la conexión con Firebase se ejecutan directamente dentro de **GameMaker Studio (GML)**.
+
+* **Firmware en placa:** MicroPython cargado en el ESP32 (gestionado desde Thonny IDE).
+* **Entorno en PC:** GameMaker Studio (con permiso de entrada UDP en el puerto `6510` en el Firewall de Windows).
 
 ### Cómo ejecutar el sistema completo
 
-**1. Levantar el broker MQTT** (en una terminal aparte):
-```
-mosquitto
-```
+**1. Instalar dependencias y cargar firmware en el ESP32:**
+Abrir Thonny → conectar el ESP32 → instalar la librería del **MPU-6050** en la placa (desde *Herramientas → Gestionar paquetes* o subiendo el módulo `.py` correspondiente) → actualizar `ssid`, `password` y `pc_ip` en `config.py` → guardar `config.py`, `hal.py` y `main.py` dentro del microcontrolador y reiniciarlo.
 
-**2. Cargar firmware en la ESP32:**
-Abrir Thonny → conectar la ESP32 → cargar los archivos de `firmware/` desde la interfaz gráfica.
+**2. Iniciar los videojuegos en GameMaker Studio:**
+Abrir el proyecto en GameMaker → ejecutar el juego (`F5`). El objeto controlador comenzará a recibir los paquetes UDP del brazalete de forma automática a 20 FPS.
 
-**3. Ejecutar el servidor de IA:**
-```
-cd servidor
-python mqtt_bridge.py
-```
+### Librerías y Módulos ESP32 (MicroPython — corren en la placa)
 
-### Librerías ESP32 (MicroPython — corren en la placa)
-
-| Librería | Uso |
-|---------|-----|
-| `umqtt.simple` | Cliente MQTT en la ESP32 |
-| `machine` | Control de pines GPIO |
-| `network` | Conexión WiFi |
-| _otras según proyecto_ | |
-
-### Librerías servidor Python (corren en la PC)
-
-| Librería | Versión | Uso |
+| Librería / Módulo | Origen | Uso |
 |---------|---------|-----|
-| paho-mqtt | ≥ 1.6 | Cliente MQTT en el servidor |
-| opencv-python | ≥ 4.8 | Procesamiento de imagen |
-| firebase-admin | ≥ 6.0 | Escritura en Firestore |
-| _librería IA_ | x.x | _modelo usado_ |
+| `mpu6050` (driver IMU) | Externa (instalada en ESP32) | Lectura y comunicación I2C con el acelerómetro y giroscopio MPU-6050 |
+| `hal.py` (`BrazaleteHAL`) | Módulo local | Capa de abstracción de hardware: calibración en reposo, filtros EMA, normalización de sensores y control de LED RGB y buzzer |
+| `config.py` (`ajustes`) | Módulo local | Almacena credenciales Wi-Fi (`ssid`, `password`), dirección IP de la PC (`pc_ip`) y puerto UDP base (`pc_port`) |
+| `machine` (`Pin`, `I2C`, `ADC`, `PWM`, `Timer`, `time_pulse_us`) | Nativa de MicroPython | Control de GPIO, bus I2C, lectura analógica (Flex 1), medición de pulso echo del HC-SR04 (sin driver externo) y señales PWM |
+| `math` | Nativa de MicroPython | Cálculo trigonométrico (`atan2`) para obtener el ángulo de inclinación del brazo |
+| `time` | Nativa de MicroPython | Pulsos de disparo en microsegundos (`sleep_us`), tiempos de calibración (`sleep_ms`) y cadencia del bucle (20 FPS) |
+| `network` | Nativa de MicroPython | Conexión Wi-Fi en modo estación (`WLAN.STA_IF`) y reconexión automática ante pérdida de señal |
+| `socket` | Nativa de MicroPython | Comunicación UDP bidireccional no bloqueante (telemetría hacia puerto `6510` y recepción en puerto `6511`) |
+| `ujson` | Nativa de MicroPython | Serialización de lecturas de sensores y decodificación de comandos de retroalimentación en formato JSON |
+| `gc` | Nativa de MicroPython | Recolección periódica de basura para liberar memoria RAM durante partidas prolongadas |
 
----
+### Módulos en PC (GameMaker Studio — corren en GML)
+
+| Módulo / Funcionalidad | Tipo | Uso |
+|---------|---------|-----|
+| Networking (`UDP Sockets`) | Nativo GML | Recepción asíncrona de telemetría en puerto `6510` y envío de alertas al puerto `6511` (`Async - Networking`) |
+| Buffers y JSON (`json_parse`) | Nativo GML | Lectura de paquetes entrantes en memoria (`buffer_read`) y conversión de estructuras JSON |
+| Cliente REST (`Async - HTTP`) | Nativo GML | Consulta y registro asíncrono de puntuaciones máximas en la nube de Firebase (`http_get` / `http_post_string`) |
 
 ## 🧠 Inteligencia Artificial
 
+--- Pendiente ---
 - **Modelo:** _(OpenCV / MediaPipe / TensorFlow Lite / otro)_
 - **Qué detecta:** _(descripción de la tarea de clasificación o detección)_
 - **Cómo toma decisiones:** _(lógica: si detecta X → publica cmd Y)_
@@ -130,7 +146,7 @@ python mqtt_bridge.py
 
 ## 🎥 Demostración
 
-**Video demostrativo (YouTube):** [▶️ Ver video](https://youtube.com/watch?v=XXXXXXXX)
+**Video demostrativo (YouTube):** [▶️ Pendiente](https://youtube.com/watch?v=XXXXXXXX)
 
 ### Fotos del prototipo final
 
@@ -142,34 +158,27 @@ python mqtt_bridge.py
 
 ## 📋 HAL — Hardware Abstraction Layer
 
-| # | Componente | Pin ESP32 | Tópico MQTT | Unidad | Rango válido |
-|---|-----------|-----------|-------------|--------|-------------|
-| 1 | Sensor 1 | GPIO__ | proyecto/s1 | | |
-| 2 | Sensor 2 | GPIO__ | proyecto/s2 | | |
-| 3 | Sensor 3 | GPIO__ | proyecto/s3 | | |
-| 4 | Actuador 1 | GPIO__ | proyecto/a1/cmd | | |
-| 5 | Actuador 2 | GPIO__ | proyecto/a2/cmd | | |
-| 6 | Actuador 3 | GPIO__ | proyecto/a3/cmd | | |
+| # | Componente | Pin ESP32 | Canal UDP / Clave JSON | Unidad | Rango válido |
+|---|-----------|-----------|------------------------|--------|-------------|
+| 1 | **MPU-6050** (Giroscopio / Acelerómetro) | `SDA: GPIO 21`, `SCL: GPIO 22` (I2C) | `UDP :6510` → `"inclinacion"` | Normalizado (adimensional) | `-1.0` a `1.0` (suavizado EMA) |
+| 2 | **Flex Sensor 1** (Sensor de flexión) | `GPIO 34` (ADC + divisor `10 kΩ`) | `UDP :6510` → `"flex1"` | Normalizado (adimensional) | `0.0` a `1.0` (`0`–`4095` crudo ADC) |
+| 3 | **HC-SR04** (Sensor ultrasónico) | `TRIG: GPIO 16`, `ECHO: GPIO 17` (divisor `1 kΩ / 2 kΩ`) | `UDP :6510` → `"distancia"` / `"lugar_apretado"` | Centímetros (`cm`) / Estado lógico | `2.0` a `100.0 cm` / `0` o `1` (alerta `< 30 cm`) |
+| 4 | **LED RGB** (Cátodo común) | `R: GPIO 25`, `G: GPIO 26`, `B: GPIO 27` (PWM + `220 Ω`) | `UDP :6511` → `"led"` | Intensidad RGB (8 bits/canal) | `[0–255, 0–255, 0–255]` |
+| 5 | **Buzzer Pasivo** (3 pines, modo 2 pines) | `GPIO 2` (PWM, pin `S` + `100–220 Ω`) | `UDP :6511` → `"sonido"` / `"tono"` | Frecuencia (`Hz`) y tiempo (`ms`) | `0` a `5000 Hz` / presets (`"laser"`, `"alerta"`) |
 
 ---
 
-## 🔥 Esquema Firebase
+## 🔥 Esquema Firebase (Cloud Firestore)
 
-```
-/nombre-proyecto/
-  /lecturas/{timestamp}/
-      sensor1: valor
-      sensor2: valor
-      sensor3: valor
-  /eventos_ia/{timestamp}/
-      deteccion: "clase"
-      accion: "actuador_ON"
-      confianza: 0.92
-  /estado_actual/
-      sensor1: ultimo_valor
-      actuador1: "ON"
-```
+A diferencia de las lecturas de sensores (que viajan exclusivamente por red local UDP para mantener baja latencia), **playBracelet** utiliza **Cloud Firestore** para almacenar de forma persistente las puntuaciones máximas alcanzadas en cada videojuego desde GameMaker Studio.
 
+```text
+(default) [Cloud Firestore]
+ └── 📁 Records (Colección)
+      └── 📄 Games (Documento)
+           ├── Game 1: 0   (number — Puntuación máxima del Minijuego 1)
+           └── Game 2: 0   (number — Puntuación máxima del Minijuego 2)
+```
 ---
 
 ## ⚠️ Retos técnicos encontrados
