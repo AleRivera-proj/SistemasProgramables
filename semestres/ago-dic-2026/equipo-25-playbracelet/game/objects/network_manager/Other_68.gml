@@ -1,31 +1,33 @@
-/// @description Procesar datos enviados por Micropython
+/// @description Recibir telemetría UDP desde MicroPython
 
-var socket_id = async_load[? "id"];
-var tipo_evento = async_load[? "type"];
+var _tipo = async_load[? "type"];
 
-if (socket_id == servidor && tipo_evento == network_type_data) {
-	
-	esp32_ip = async_load[? "ip"];
-	
-    var buffer = async_load[? "buffer"];
-    buffer_seek(buffer, buffer_seek_start, 0);
-    
-    // buffer_text es obligatorio porque MicroPython envía UTF-8 sin carácter nulo (\0) al final
-    var json_texto = buffer_read(buffer, buffer_text);
-    
+if (_tipo == network_type_data) {
+    var _buf = async_load[? "buffer"];
+    buffer_seek(_buf, buffer_seek_start, 0);
+    var _raw_json = buffer_read(_buf, buffer_text);
+
     try {
-        var datos = json_parse(json_texto);
-        
-        if (variable_struct_exists(datos, "inclinacion")) {
-            global.giroX = datos.inclinacion;
+        var _datos = json_parse(_raw_json);
+
+        if (variable_struct_exists(_datos, "inclinacion")) {
+            global.giroX = _datos.inclinacion;
         }
-        if (variable_struct_exists(datos, "flex1")) {
-            global.flex1 = datos.flex1;
+        if (variable_struct_exists(_datos, "flex1")) {
+            global.flex1 = _datos.flex1;
         }
-		if(variable_struct_exists(datos,"ir")){
-			global.badPlace = datos.ir;	
-		}
-    } catch (error) {
-        show_debug_message("Paquete perdido: " + json_texto);
+        if (variable_struct_exists(_datos, "lugar_apretado")) {
+            global.badPlace = _datos.lugar_apretado;
+        } else if (variable_struct_exists(_datos, "ir")) {
+            global.badPlace = (_datos.ir == 0) ? 1 : 0;
+        }
+        if (variable_struct_exists(_datos, "distancia")) {
+            global.distancia = _datos.distancia;
+        }
+
+        global.esp32_conectado = true;
+        global.ultimo_paquete_ms = current_time;
+    } catch (_error) {
+        show_debug_message("Trama JSON ignorada: " + _raw_json);
     }
 }

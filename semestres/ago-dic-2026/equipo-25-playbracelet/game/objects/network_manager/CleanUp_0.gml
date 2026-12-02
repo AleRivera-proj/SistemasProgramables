@@ -1,2 +1,5 @@
-/// @description Cerrar puerto UDP al salir
-network_destroy(servidor);
+/// @description Cerrar socket UDP al salir
+
+if (servidor >= 0) {
+    network_destroy(servidor);
+}
