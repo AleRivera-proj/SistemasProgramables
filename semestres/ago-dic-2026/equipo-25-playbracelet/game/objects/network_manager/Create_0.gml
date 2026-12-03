@@ -11,7 +11,7 @@ if (servidor < 0) {
 
 // Variables globales de telemetría
 global.giroX = 0;
-global.flex1 = 0;
+global.flex1 = 4;
 global.badPlace = 0;
 global.distancia = 100;
 

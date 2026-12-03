@@ -7,8 +7,9 @@ y += (_in.down - _in.up)*walksp;
 x = clamp(x,_c+32*6,room_width-_c-32*5);
 y = clamp(y,_c,room_height-_c-64);
 
-y += 0.3;
-if(global.flex1 == 0) y -= 1;
+
+if(global.flex1 > 10) y -= 1;
+else y += 1;
 
 x += _in.angle*walksp;
 

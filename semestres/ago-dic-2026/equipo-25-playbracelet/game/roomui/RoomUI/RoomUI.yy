@@ -37,7 +37,7 @@
             {"$GMRFlexPanel":"","%Name":"FL_picture","alignItems":2,"children":[
                 {"$GMRSpriteGraphic":"v1","%Name":"graphic_7EBA540D","animationSpeed":1.0,"colour":4294967295,"flexProperties":{"$InstanceFlexProps":"v1","anchor":0,"resourceType":"InstanceFlexProps","stretchHeight":true,"stretchWidth":true,},"frozen":false,"headPosition":0.0,"ignore":false,"inheritedItemId":null,"inheritItemSettings":false,"name":"graphic_7EBA540D","resourceType":"GMRSpriteGraphic","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":0.0,"spriteId":{"name":"spr_heathbar","path":"sprites/spr_heathbar/spr_heathbar.yy",},"x":0.0,"y":0.0,},
                 {"$GMRSpriteGraphic":"v1","%Name":"spr_health","animationSpeed":1.0,"colour":4278255360,"flexProperties":{"$InstanceFlexProps":"v1","anchor":6,"resourceType":"InstanceFlexProps",},"frozen":false,"headPosition":0.0,"ignore":false,"inheritedItemId":null,"inheritItemSettings":false,"name":"spr_health","resourceType":"GMRSpriteGraphic","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":-15.5,"spriteId":{"name":"spr_white","path":"sprites/spr_white/spr_white.yy",},"x":0.0,"y":0.0,},
-                {"$GMRSpriteGraphic":"v1","%Name":"graphic_73ED4604","animationSpeed":1.0,"colour":4278190080,"flexProperties":{"$InstanceFlexProps":"v1","anchor":6,"resourceType":"InstanceFlexProps",},"frozen":false,"headPosition":0.0,"ignore":false,"inheritedItemId":null,"inheritItemSettings":false,"name":"graphic_73ED4604","resourceType":"GMRSpriteGraphic","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":-15.5,"spriteId":{"name":"spr_white","path":"sprites/spr_white/spr_white.yy",},"x":0.0,"y":0.0,},
+                {"$GMRSpriteGraphic":"v1","%Name":"graphic_73ED4604","animationSpeed":1.0,"colour":4278190080,"flexProperties":{"$InstanceFlexProps":"v1","anchor":6,"resourceType":"InstanceFlexProps",},"frozen":false,"headPosition":0.0,"ignore":false,"inheritedItemId":null,"inheritItemSettings":false,"name":"graphic_73ED4604","resourceType":"GMRSpriteGraphic","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":0.0,"spriteId":{"name":"spr_white","path":"sprites/spr_white/spr_white.yy",},"x":0.0,"y":-15.5,},
               ],"flexDirection":0,"height":{"unit":2,"value":500.0,},"justifyContent":1,"name":"FL_picture","nodeColour":4282934770,"resourceType":"GMRFlexPanel","resourceVersion":"2.0","width":{"unit":3,"value":32.0,},},
             {"$GMRFlexPanel":"","%Name":"FlexPanel_1","alignItems":2,"children":[],"flexDirection":0,"height":{"unit":3,"value":32.0,},"justifyContent":1,"name":"FlexPanel_1","nodeColour":4294073672,"resourceType":"GMRFlexPanel","resourceVersion":"2.0","width":{"unit":3,"value":32.0,},},
           ],"flexDirection":0,"height":{"unit":1,"value":100.0,},"justifyContent":1,"marginRight":{"unit":1,"value":48.0,},"name":"Fl_healthbar","nodeColour":4288148040,"resourceType":"GMRFlexPanel","resourceVersion":"2.0","width":{"unit":1,"value":100.0,},},
@@ -52,5 +52,5 @@
   "resourceType":"GMRoomUI",
   "resourceVersion":"2.0",
   "viewspaceChildren":[],
-  "visible":false,
+  "visible":true,
 }

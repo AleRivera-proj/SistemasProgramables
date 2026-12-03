@@ -11,7 +11,7 @@ class BrazaleteHAL:
         self.ZONA_MUERTA_GRADOS = 4.0
 
         self.VALOR_PLANO = 100
-        self.VALOR_DOBLADO = 1000
+        self.VALOR_DOBLADO = 2000
         self.SUAVIZADO = 0.15
 
         # --- Inicialización de Sensores ---
@@ -74,7 +74,8 @@ class BrazaleteHAL:
         self._flex1_suavizado = (self.SUAVIZADO * self.flex1_crudo) + ((1.0 - self.SUAVIZADO) * self._flex1_suavizado)
 
         flexion = (self._flex1_suavizado - self.VALOR_PLANO) / (self.VALOR_DOBLADO - self.VALOR_PLANO)
-        return max(0.0, min(1.0, flexion)) * 100.0
+        #return max(0.0, min(1.0, flexion)) * 100.0
+        return self.flex1_crudo
 
     def leer_distancia(self):
         self.trig.value(0)
