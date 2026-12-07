@@ -44,6 +44,7 @@
     {"id":{"name":"obj_firestore","path":"objects/obj_firestore/obj_firestore.yy",},},
     {"id":{"name":"obj_flashEffect","path":"objects/obj_flashEffect/obj_flashEffect.yy",},},
     {"id":{"name":"obj_game","path":"objects/obj_game/obj_game.yy",},},
+    {"id":{"name":"obj_menu_gameOver","path":"objects/obj_menu_gameOver/obj_menu_gameOver.yy",},},
     {"id":{"name":"obj_menu","path":"objects/obj_menu/obj_menu.yy",},},
     {"id":{"name":"obj_pBasket","path":"objects/obj_pBasket/obj_pBasket.yy",},},
     {"id":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},},

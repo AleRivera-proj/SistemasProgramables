@@ -17,3 +17,6 @@ var _cenY = display_get_gui_height()/2;
 
 pos_x = _cenX;
 pos_y = _cenY;
+
+active = false;
+alarm_set(0,120);

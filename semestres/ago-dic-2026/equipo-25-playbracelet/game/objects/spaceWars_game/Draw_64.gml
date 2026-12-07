@@ -25,7 +25,6 @@ if(state == 0){
 	draw_text(_x,_y+48,$"La invasión empezará en...{int64(gm_cont/60)+1}");
 }else if(state == 2){
 	draw_set_color(c_red);
-	draw_text_transformed(_x,_y,"Juego terminado",1,1,0);
+	draw_text_transformed(_x,_y-128,"Juego terminado",1,1,0);
 	draw_set_color(c_white);
-	draw_text(_x,_y+48,"Aproxima tu dispositivo\n a algún obstáculo para reiniciar");
 }

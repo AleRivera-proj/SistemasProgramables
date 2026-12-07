@@ -10,6 +10,7 @@
     {"name":"obj_explosion","order":5,"path":"objects/obj_explosion/obj_explosion.yy",},
     {"name":"obj_firestore","order":2,"path":"objects/obj_firestore/obj_firestore.yy",},
     {"name":"obj_flashEffect","order":6,"path":"objects/obj_flashEffect/obj_flashEffect.yy",},
+    {"name":"obj_menu_gameOver","order":4,"path":"objects/obj_menu_gameOver/obj_menu_gameOver.yy",},
     {"name":"obj_menu","order":3,"path":"objects/obj_menu/obj_menu.yy",},
     {"name":"rm_mainMenu","order":2,"path":"rooms/rm_mainMenu/rm_mainMenu.yy",},
     {"name":"scr_calc","order":1,"path":"scripts/scr_calc/scr_calc.yy",},

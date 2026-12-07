@@ -15,6 +15,8 @@ draw_line_direction(pos_x,pos_y,m_height,120,96);
 draw_line_direction(pos_x,pos_y,m_height,240,96);
 draw_line_direction(pos_x,pos_y,m_height,300,96);
 
+draw_set_halign(fa_center);
+draw_set_font(-1);
 for(var i = 0; i < array_length(options); i++){
 	var _data = options[i];
 	switch(_data.pos){

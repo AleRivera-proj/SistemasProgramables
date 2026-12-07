@@ -12,6 +12,16 @@ function set_record(amount){
 	layer_text_text(_txt,global.g2_record);
 }
 
+function board_reset(){
+	var _rec = layer_text_get_id("UIBoard","txt_record");
+	var _scr = layer_text_get_id("UIBoard","score_text");
+	var _ht = layer_sprite_get_id("UIBoard","spr_health");
+	
+	layer_text_text(_rec,0);
+	layer_text_text(_scr,0);
+	layer_sprite_yscale(_ht,-15.5);
+}
+
 ///@param {real} amount
 function grant_points(amount){
 	global.g2_points += amount;

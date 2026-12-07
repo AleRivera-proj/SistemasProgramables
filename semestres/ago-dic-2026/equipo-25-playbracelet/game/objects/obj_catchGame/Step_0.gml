@@ -14,8 +14,15 @@ switch(state){
 	
 			spawn_timer = apple_frec;
 		}else spawn_timer--;
+		if(lifes <= 0) state = 2;
+		break;
+	case 2:
+		if(instance_exists(obj_apple)) instance_destroy(obj_apple);
+		if(instance_exists(obj_pBasket)) instance_destroy(obj_pBasket);
+		if(instance_exists(obj_firestore)) obj_firestore.guardar_record(1,global.g1_points);
+		if(!instance_exists(obj_menu_gameOver)) instance_create_layer(room_width/2,room_height/2,"Instances",obj_menu_gameOver);
 		break;
 }
 
-apple_frec = apple_frec_ori - int64((global.g1_points/10)*5);
+apple_frec = apple_frec_ori - int64((global.g1_points/10)*10);
 apple_frec = clamp(apple_frec,30,1000);

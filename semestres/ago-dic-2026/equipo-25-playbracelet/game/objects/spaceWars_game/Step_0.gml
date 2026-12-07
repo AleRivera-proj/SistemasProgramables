@@ -1,10 +1,12 @@
 switch(state){
 	case 0:
+		set_record(global.g2_record);
 		if(gm_cont <= 0){
 			state = 1;	
 		}else gm_cont--;
 	break;
 	case 1:
+		set_record(global.g2_record);
 		if(!audio_is_playing(snd_cityDefend_main)) audio_play_sound(snd_cityDefend_main,1,true);
 		if(gm_cont <= 0){
 			var _rand = irandom(100);
@@ -30,6 +32,8 @@ switch(state){
 	case 2:
 		if(instance_exists(enemy_father)) instance_destroy(enemy_father);
 		if(instance_exists(obj_pShip)) instance_destroy(obj_pShip);
+		if(instance_exists(obj_firestore)) obj_firestore.guardar_record(2,global.g2_points);
+		if(!instance_exists(obj_menu_gameOver)) instance_create_layer(room_width/2,room_height/2,"Instances",obj_menu_gameOver);
 	break;
 	default: break;
 }

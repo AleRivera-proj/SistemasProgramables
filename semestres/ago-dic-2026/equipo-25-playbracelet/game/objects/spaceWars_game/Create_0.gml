@@ -4,12 +4,12 @@ sp_repeat = 1.1;
 pos_x = 0;
 gm_cont = 0;
 
-respawn_timer = 4*60;
+respawn_timer = 6*60;
 respawn_delay = 4*60;
 respawn_x = instance_exists(obj_pShip) ? obj_pShip.xstart: 300;
 respawn_y = instance_exists(obj_pShip) ? obj_pShip.ystart: 300;
 
-city_hp = 1;
+city_hp = 50;
 city_hp_max = city_hp;
 
 /*
@@ -22,3 +22,7 @@ city_hp_max = city_hp;
 state = 0;
 gm_cont = 60*2;
 
+board_reset();
+
+get_records();
+global.g1_points = 0;
