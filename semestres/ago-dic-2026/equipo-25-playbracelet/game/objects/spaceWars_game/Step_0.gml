@@ -27,7 +27,10 @@ switch(state){
 			if(sp_delay > 120) sp_delay -= 5;
 			if(int64(sp_repeat) < 4) sp_repeat += 0.2;
 		}else gm_cont--;
-		if(city_hp <= 0) state = 2;
+		if(city_hp <= 0){
+			if(audio_is_playing(snd_cityDefend_main)) audio_stop_sound(snd_cityDefend_main);
+			state = 2;
+		}
 	break;
 	case 2:
 		if(instance_exists(enemy_father)) instance_destroy(enemy_father);

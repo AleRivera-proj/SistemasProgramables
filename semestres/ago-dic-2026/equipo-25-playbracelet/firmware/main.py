@@ -1,3 +1,16 @@
+"""
+============================================
+ Proyecto:  Brazalette de rehabilitación - Play Brazalet
+ Archivo:   main.py
+ Objetivo:  Implementación del programa principal para el brazalete de rehabilitación Play Brazalet, incluyendo la inicialización de la red WiFi, lectura de sensores, control de actuadores y comunicación con GameMaker a través de UDP.
+ Equipo:
+    ALEJANDRO JAVIER RIVERA ROMO | 23051134 |
+    LEÓN MATEO CUEVAS MIRANDA    | 22240264 | 
+ Materia:   Sistemas Programables — ISC TecNM León
+ Semestre:  ago-dic-2026
+============================================
+"""
+
 import network
 import time
 import ujson

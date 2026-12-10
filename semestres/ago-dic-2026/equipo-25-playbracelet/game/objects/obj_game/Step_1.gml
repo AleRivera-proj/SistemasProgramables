@@ -7,6 +7,7 @@ if(global.keyboard_debug){
 		
 		angle: clamp(mouse_wheel_up()-mouse_wheel_down(),0,359)
 	}
+	global.flex1 = keyboard_check(vk_space)*20;
 }else{
 	global.inputs = {
 		left: 0,
@@ -16,4 +17,5 @@ if(global.keyboard_debug){
 		
 		angle: global.giroX
 	}
+	global.flex1 = keyboard_check(vk_space)*20;
 }

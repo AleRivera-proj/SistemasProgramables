@@ -2,6 +2,14 @@
   "$GMRoomUI":"",
   "%Name":"RoomUI",
   "children":[
+    {"$GMRUILayer":"v1","%Name":"UIAlert","alignItems":2,"children":[
+        {"$GMRFlexPanel":"","%Name":"FlexPanel_3","alignItems":2,"children":[
+            {"$GMRTextItem":"v3","%Name":"text_70A1326C","alignment":0,"charSpacing":0.0,"colour":4278255615,"flexProperties":{"$InstanceFlexProps":"v1","anchor":0,"resourceType":"InstanceFlexProps",},"fontId":{"name":"fnt_gui","path":"fonts/fnt_gui/fnt_gui.yy",},"frameH":0.0,"frameW":0.0,"frozen":false,"ignore":false,"inheritedItemId":null,"inheritItemSettings":false,"lineSpacing":0.0,"name":"text_70A1326C","paragraphSpacing":0.0,"resourceType":"GMRTextItem","resourceVersion":"2.0","rotation":0.0,"scaleX":3.0,"scaleY":3.0,"text":"¿Te encuentras bien?","wrap":false,"x":0.0,"y":0.0,},
+          ],"flexDirection":0,"height":{"unit":3,"value":16.0,},"justifyContent":1,"marginTop":{"unit":1,"value":64.0,},"name":"FlexPanel_3","nodeColour":4288891122,"resourceType":"GMRFlexPanel","resourceVersion":"2.0","width":{"unit":3,"value":176.0,},},
+        {"$GMRFlexPanel":"","%Name":"FlexPanel_4","alignItems":2,"children":[
+            {"$GMRTextItem":"v3","%Name":"text_51519FD4","alignment":1,"charSpacing":0.0,"colour":4294967295,"flexProperties":{"$InstanceFlexProps":"v1","anchor":0,"resourceType":"InstanceFlexProps",},"fontId":{"name":"fnt_gui","path":"fonts/fnt_gui/fnt_gui.yy",},"frameH":128.0,"frameW":600.0,"frozen":false,"ignore":false,"inheritedItemId":null,"inheritItemSettings":false,"lineSpacing":0.0,"name":"text_51519FD4","paragraphSpacing":0.0,"resourceType":"GMRTextItem","resourceVersion":"2.0","rotation":0.0,"scaleX":2.0,"scaleY":2.0,"text":"Descansa un poco y si te encuentras mejor preciona el botón de espacio o flexiona tu muñeca","wrap":true,"x":0.0,"y":0.0,},
+          ],"flexDirection":0,"height":{"unit":3,"value":16.0,},"justifyContent":1,"marginTop":{"unit":1,"value":64.0,},"name":"FlexPanel_4","nodeColour":4294104136,"resourceType":"GMRFlexPanel","resourceVersion":"2.0","width":{"unit":3,"value":176.0,},},
+      ],"flexDirection":0,"gridX":32,"gridY":32,"justifyContent":0,"name":"UIAlert","nodeColour":4282970737,"resourceType":"GMRUILayer","resourceVersion":"2.0","visible":false,},
     {"$GMRUILayer":"v1","%Name":"UIBoard","alignItems":2,"children":[
         {"$GMRFlexPanel":"","%Name":"Fl_mainBoard","alignItems":2,"children":[
             {"$GMRFlexPanel":"","%Name":"Fl_mainRecord","alignItems":2,"children":[
@@ -41,7 +49,7 @@
               ],"flexDirection":0,"height":{"unit":2,"value":500.0,},"justifyContent":1,"name":"FL_picture","nodeColour":4282934770,"resourceType":"GMRFlexPanel","resourceVersion":"2.0","width":{"unit":3,"value":32.0,},},
             {"$GMRFlexPanel":"","%Name":"FlexPanel_1","alignItems":2,"children":[],"flexDirection":0,"height":{"unit":3,"value":32.0,},"justifyContent":1,"name":"FlexPanel_1","nodeColour":4294073672,"resourceType":"GMRFlexPanel","resourceVersion":"2.0","width":{"unit":3,"value":32.0,},},
           ],"flexDirection":0,"height":{"unit":1,"value":100.0,},"justifyContent":1,"marginRight":{"unit":1,"value":48.0,},"name":"Fl_healthbar","nodeColour":4288148040,"resourceType":"GMRFlexPanel","resourceVersion":"2.0","width":{"unit":1,"value":100.0,},},
-      ],"flexDirection":2,"gridX":32,"gridY":32,"justifyContent":3,"name":"UIBoard","nodeColour":4287121650,"resourceType":"GMRUILayer","resourceVersion":"2.0",},
+      ],"flexDirection":2,"gridX":32,"gridY":32,"justifyContent":3,"name":"UIBoard","nodeColour":4287121650,"resourceType":"GMRUILayer","resourceVersion":"2.0","visible":false,},
   ],
   "locked":false,
   "name":"RoomUI",

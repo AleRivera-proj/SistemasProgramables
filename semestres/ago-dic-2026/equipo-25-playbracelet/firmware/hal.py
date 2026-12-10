@@ -1,3 +1,16 @@
+"""
+============================================
+ Proyecto:  Brazalette de rehabilitación - Play Brazalet
+ Archivo:   hal.py
+ Objetivo:  Implementación de la capa de abstracción de hardware (HAL) para el brazalete de rehabilitación Play Brazalet, incluyendo sensores y actuadores.
+ Equipo:
+    ALEJANDRO JAVIER RIVERA ROMO | 23051134 |
+    LEÓN MATEO CUEVAS MIRANDA    | 22240264 | 
+ Materia:   Sistemas Programables — ISC TecNM León
+ Semestre:  ago-dic-2026
+============================================
+"""
+
 import time
 import math
 from machine import Pin, I2C, ADC, PWM, Timer, time_pulse_us

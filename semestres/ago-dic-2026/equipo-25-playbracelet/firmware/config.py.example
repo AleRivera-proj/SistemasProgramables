@@ -1,3 +1,16 @@
+"""
+============================================
+ Proyecto:  Brazalette de rehabilitación - Play Brazalet
+ Archivo:   config.py
+ Objetivo:  Configuración de la red WiFi y parámetros de conexión para el proyecto PlayBrazalet
+ Equipo:
+    ALEJANDRO JAVIER RIVERA ROMO | 23051134 |
+    LEÓN MATEO CUEVAS MIRANDA    | 22240264 | 
+ Materia:   Sistemas Programables — ISC TecNM León
+ Semestre:  ago-dic-2026
+============================================
+"""
+
 class Configuracion:
     def __init__(self, ssid="TU_SSID", password="TU_PASSWORD", pc_ip = "TU_IP", pc_port = 0000):
         self.ssid = ssid

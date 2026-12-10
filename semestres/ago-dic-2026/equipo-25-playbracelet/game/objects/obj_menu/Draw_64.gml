@@ -36,4 +36,4 @@ for(var i = 0; i < array_length(options); i++){
 	}
 }
 
-draw_text(500,500,option);
+if(global.debug)draw_text(500,500,option);
